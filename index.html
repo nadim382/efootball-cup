@@ -1,56 +1,94 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a1a78"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0f1f"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>eFootball Dynasty</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#030a3d;--card:#0a1a78;--line:#2a45d6;--tx:#fff;--mu:#9db3ff;--ac:#35e0ff;--gold:#ffd166;--ok:#4ade80;--bad:#ff4d6d}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1000px 520px at 50% -120px,#1c3fe0 0,#06125f 50%,var(--bg) 100%) no-repeat var(--bg);color:var(--tx);font:15px/1.45 system-ui,"Noto Sans Bengali",sans-serif;padding-bottom:40px}
-header{padding:22px 16px 10px;text-align:center}
-h1{margin:0;font:italic 800 40px/1.1 'Barlow Condensed',system-ui,sans-serif;letter-spacing:.5px;text-transform:uppercase}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(120deg,transparent 55%,rgba(53,224,255,.12) 55.2%,transparent 56%),linear-gradient(60deg,transparent 72%,rgba(255,79,216,.10) 72.2%,transparent 73%)}
-nav button{border-radius:999px}
-.bkc{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin:8px 0}
-header p{margin:6px 0 0;color:var(--mu);font-size:13px}
-.tag2{margin-top:2px;font-size:15px;letter-spacing:3px;font-weight:600;color:var(--ac);text-transform:uppercase}
-nav{display:flex;gap:6px;padding:8px 12px;position:sticky;top:0;background:var(--bg);z-index:5;overflow-x:auto}
-nav button{flex:1;white-space:nowrap}
-button,input,select{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:9px 12px}
-button{cursor:pointer}
-button.on,button.pri{background:var(--ac);color:#04121f;border-color:var(--ac);font-weight:600}
+:root{--bg:#f3f4fb;--card:#fff;--line:#e4e7f3;--tx:#0b1020;--mu:#6a7391;--ac:#5b5bf0;--ac2:#eef0ff;--gold:#f5b800;--ok:#16a34a;--bad:#e11d48;--sh:0 10px 30px rgba(30,40,110,.10)}
+html[data-theme=dark]{--bg:#070b18;--card:#111833;--line:#232d57;--tx:#f2f4ff;--mu:#98a3cf;--ac2:#1b2352;--sh:0 10px 30px rgba(0,0,0,.5)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 'Plus Jakarta Sans',system-ui,"Noto Sans Bengali",sans-serif;padding-bottom:50px}
+.pill{position:sticky;top:10px;z-index:50;margin:10px 12px 0;height:62px;border-radius:999px;background:#0a0f1f;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.logo{font:800 27px 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#fff;text-transform:uppercase}
+.logo b{color:var(--gold)}
+.pr{display:flex;gap:2px}
+button.ic{background:transparent;border:0;color:#fff;font-size:22px;width:44px;height:44px;border-radius:50%;padding:0}
+.hero{margin-top:-72px;padding:104px 18px 24px;border-radius:0 0 38px 38px;color:#fff;background:radial-gradient(520px 260px at 85% 0,rgba(245,184,0,.22),transparent 70%),radial-gradient(500px 300px at 0 100%,rgba(91,91,240,.38),transparent 70%),linear-gradient(165deg,#101a46,#060a18)}
+.hero small{letter-spacing:.2em;font-weight:800;color:var(--gold);font-size:12px}
+.hero h1{margin:8px 0 16px;padding-left:14px;border-left:4px solid var(--gold);font:800 46px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px}
+.chip i{font-style:normal;color:#9aa6d6;margin-right:8px;font-size:12px;letter-spacing:.08em}
+.lead{display:flex;gap:10px;overflow-x:auto;margin-top:16px;padding-bottom:4px}
+.lc{flex:none;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;border:1.5px solid rgba(245,184,0,.55);background:linear-gradient(135deg,rgba(245,184,0,.16),rgba(255,255,255,.04))}
+.lc b{display:block;font-size:15px}.lc span{font-size:11px;letter-spacing:.08em;color:#d8c27a;font-weight:800;text-transform:uppercase}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 12px 4px;max-width:760px;margin:auto}
+.tabs button{white-space:nowrap}
+button,input,select{font:inherit;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:10px 16px}
+input,select{border-radius:16px;background:var(--ac2)}
+button{cursor:pointer;font-weight:700}
+button.on,button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
 button.bad{border-color:var(--bad);color:var(--bad)}
-main{padding:8px 12px;max-width:760px;margin:auto}
-h2{font-size:18px;margin:18px 0 8px}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
-th,td{padding:7px 5px;text-align:center;font-size:13px;border-bottom:1px solid var(--line)}
-th{color:var(--mu);font-weight:500}
+button.mini{width:30px;height:30px;padding:0;border-radius:50%;margin-right:6px}
+main{padding:6px 12px;max-width:760px;margin:auto}
+h2{text-align:center;font-size:21px;font-weight:800;margin:26px 0 14px}
+h2::after{content:"";display:block;width:110px;height:3px;margin:9px auto 0;border-radius:3px;background:linear-gradient(90deg,#8b5cf6,#38bdf8)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--sh)}
+th,td{padding:9px 5px;text-align:center;font-size:13px;border-bottom:1px solid var(--line)}
+th{color:var(--mu);font-weight:700}
 td.n{text-align:left;display:flex;align-items:center;gap:8px;min-width:130px}
-tr.q td{background:#1230a8}
-tr.q td:first-child{box-shadow:inset 3px 0 var(--ac)}
-.lg{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#fff2;flex:none}
-.fx{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0}
-.fx .t{flex:1;display:flex;align-items:center;gap:6px;min-width:0;font-size:13px}
-.fx .t:last-of-type{justify-content:flex-end;text-align:right}
-.fx .s{min-width:62px;text-align:center;font-weight:700}
-.tag{font-size:11px;color:var(--ac)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+tr.q td{background:var(--ac2)}
+tr.q td:first-child{box-shadow:inset 4px 0 var(--ac)}
+.lg{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid var(--line);flex:none}
+.ini{display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#5b5bf0,#a78bfa)}
+.fx{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 12px;margin:8px 0;box-shadow:var(--sh)}
+.fx .t{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font-size:13px}
+.fx .s{min-width:62px;text-align:center;font-weight:800}
+.tag{font-size:11px;color:var(--ac);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .row>*{flex:1;min-width:120px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
-dialog{background:var(--card);color:var(--tx);border:1px solid var(--ac);border-radius:12px;width:min(92vw,340px)}
-dialog::backdrop{background:#000a}
-dialog input{width:64px;text-align:center;font-size:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;margin:12px 0;box-shadow:var(--sh)}
 .mu{color:var(--mu);font-size:13px}
-.br{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.bcol{display:flex;flex-direction:column;justify-content:space-around;gap:6px}.bt{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:11px}.bt div{display:flex;justify-content:space-between;gap:4px}.bt .w{color:var(--gold);font-weight:700}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:14px 12px 12px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px;min-width:0}
+.mt{display:flex;align-items:center;gap:8px;min-width:0}
+.mt .n{flex:1;min-width:0;font-weight:800;font-size:13px;line-height:1.2}
+.mt .n span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt .n .p{font-weight:500;font-size:11px;color:var(--mu)}
+.mt .g{font-weight:800;font-size:24px}
+.mt .g.w{color:#0ea5a4}
+.mf{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px}
+.up{display:inline-block;padding:6px 11px;border-radius:999px;background:var(--ac2);color:var(--mu);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line)}
+button.up{cursor:pointer;color:var(--ac)}
+.gd{font-size:11.5px;color:var(--ac);font-weight:700}
+dialog{background:var(--card);color:var(--tx);border:0;border-radius:28px;width:min(92vw,340px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(8,12,30,.55)}
+dialog input{width:64px;text-align:center;font-size:20px}
+.bkc{width:100%;height:auto;border-radius:22px;box-shadow:var(--sh);margin:8px 0}
 select{max-width:100%}
 .champ{text-align:center;border-color:var(--gold);padding:16px}
-.ini{display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#04121f;background:linear-gradient(135deg,#38bdf8,#a78bfa)}
-label.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 12px;cursor:pointer}
+label.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;cursor:pointer}
+#ov{position:fixed;inset:0;background:rgba(8,12,30,.5);z-index:90;display:none}
+body.mo #ov{display:block}
+#nav{position:fixed;top:10px;bottom:10px;left:10px;width:min(86vw,360px);background:var(--card);border-radius:30px;box-shadow:0 20px 60px rgba(0,0,0,.4);transform:translateX(-120%);transition:transform .25s;z-index:100;overflow-y:auto;padding:16px}
+body.mo #nav{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dh .logo{color:var(--tx)}
+button.tg{padding:6px 12px;font-size:18px;margin-left:auto}
+.sl{font-size:12px;letter-spacing:.18em;color:var(--mu);font-weight:800;margin:20px 6px 6px}
+button.mi{display:flex;align-items:center;gap:14px;width:100%;border:0;background:transparent;border-radius:20px;padding:8px;font-size:16px;font-weight:800;text-align:left;color:var(--tx)}
+button.mi.on{background:var(--ac2)}
+button.mi i{width:44px;height:44px;border-radius:14px;background:var(--ac2);display:grid;place-items:center;font-style:normal;font-size:19px}
+.gu{display:flex;align-items:center;gap:12px;margin-top:22px;padding:12px;border:1px solid var(--line);border-radius:22px;cursor:pointer}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ac2);color:var(--ac);font-weight:800;font-size:18px}
 </style></head><body>
-<header><h1>⚽ eFootball Dynasty</h1><div class="tag2">Solo Tournament</div><p id="sub">Loading…</p><button id="inst" style="display:none;margin-top:8px" onclick="ip&&ip.prompt()">📲 অ্যাপ ইনস্টল করুন</button></header>
-<nav id="nav"></nav>
+<div class="pill"><div class="logo">Dyn<b>asty</b></div><div class="pr"><button id="inst" class="ic" style="display:none" onclick="ip&&ip.prompt()" title="Install app">⤓</button><button class="ic" onclick="go('ad')" title="Admin">⎆</button><button class="ic" onclick="openMenu()" title="Menu">☰</button></div></div>
+<section class="hero" id="hero"></section>
+<div class="tabs" id="tabs"></div>
 <main id="app"></main>
+<div id="ov" onclick="closeMenu()"></div><aside id="nav"></aside>
 <dialog id="dlg"><div id="dbody"></div></dialog>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -60,6 +98,7 @@ label.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;
 // ====== এখানে নিজের Firebase config বসান ======
 const CFG={apiKey:"AIzaSyDi_NxS0hOj4W_tIsEgWf6lTNMRTusuYAA",authDomain:"e-football-124f7.firebaseapp.com",projectId:"e-football-124f7",appId:"1:1004919575376:web:3a413983b9dd1ca657d255"};
 // ===============================================
+try{document.documentElement.dataset.theme=localStorage.getItem('th')||'light'}catch(e){}
 let ip=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;const b=document.getElementById('inst');if(b)b.style.display='inline-block'});
 addEventListener('appinstalled',()=>{ip=null;const b=document.getElementById('inst');if(b)b.style.display='none'});
@@ -119,14 +158,16 @@ function vTable(){
 function vFix(){
   if(!S)return '<div class="box">ড্র হওয়ার পর ম্যাচ দেখা যাবে।</div>';
   const days=Math.max(...S.fx.map(f=>f.d)),rel=S.open??1,op=admin?days:Math.min(rel,days),latest=Math.min(rel,days);if(!dayUser)day=latest;if(day>op)day=op;
-  const list=S.fx.filter(f=>f.g===grp&&f.d===day).map(f=>{
-    const r=R[f.id],q=Q[f.id];
-    const sc=r?`${r.hg} - ${r.ag}`:q&&admin?`<span class="tag">অপেক্ষায়<br>${q.hg}-${q.ag}</span>`:'vs';
-    const btn=r?(can('editScore')?`<button onclick="openScore('${f.id}','${f.h}','${f.a}')">✎</button>`:''):`<button onclick="openScore('${f.id}','${f.h}','${f.a}')">স্কোর</button>`;
-    return `<div class="fx"><div class="t">${logo(pl(f.h))}<span>${nm(pl(f.h))}</span></div><div class="s">${sc}</div><div class="t"><span>${nm(pl(f.a))}</span>${logo(pl(f.a))}</div>${btn}${can('fixtureEdit')?`<button onclick="editFx('${f.id}')">⚙</button>`:''}</div>`;
-  }).join('');
+  const card=f=>{
+    const r=R[f.id],q=Q[f.id],H=pl(f.h),A=pl(f.a),go2=`openScore('${f.id}','${f.h}','${f.a}')`;
+    const tm=(p,g,o)=>`<div class="mt">${logo(p)}<div class="n"><span>${esc(p?p.club:'?')}</span><span class="p">${esc(p?p.name:'')}</span></div>${r?`<div class="g${g>o?' w':''}">${g}</div>`:''}</div>`;
+    const st=r?'<span class="up">Final</span>':`<button class="up" onclick="${go2}">${q&&admin?'অপেক্ষায় '+q.hg+'-'+q.ag:'স্কোর দিন'}</button>`;
+    const ex=(r&&can('editScore')?`<button class="mini" onclick="${go2}">✎</button>`:'')+(can('fixtureEdit')?`<button class="mini" onclick="editFx('${f.id}')">⚙</button>`:'');
+    return `<div class="mc">${tm(H,r&&r.hg,r&&r.ag)}${tm(A,r&&r.ag,r&&r.hg)}<div class="mf">${st}<span>${ex}</span></div><div class="gd">Group ${f.g} · Day ${f.d}</div></div>`;
+  };
+  const list=S.fx.filter(f=>f.g===grp&&f.d===day).map(card).join('');
   return `<div class="row"><button class="${grp==='A'?'on':''}" onclick="grp='A';draw()">Group A</button><button class="${grp==='B'?'on':''}" onclick="grp='B';draw()">Group B</button></div>
-  <div class="row"><select onchange="day=+this.value;dayUser=true;draw()">${Array.from({length:op},(_,i)=>op-i).map(n=>`<option value="${n}" ${day===n?'selected':''}>Day ${n}${n>rel?' 🔒 (বন্ধ)':''}${n===latest?' · সর্বশেষ':''}</option>`).join('')}</select></div>${list}`;
+  <div class="row"><select onchange="day=+this.value;dayUser=true;draw()">${Array.from({length:op},(_,i)=>op-i).map(n=>`<option value="${n}" ${day===n?'selected':''}>Day ${n}${n>rel?' 🔒 (বন্ধ)':''}${n===latest?' · সর্বশেষ':''}</option>`).join('')}</select></div><div class="mg">${list}</div>`;
 }
 function vPlayers(){
   if(!P.length)return '<div class="box">এখনো কোনো প্লেয়ার যোগ হয়নি।</div>';
@@ -187,11 +228,27 @@ async function mkAdmin(n){
 function setPerm(em,k,v){if(role!=='a1')return;db.doc('subadmins/'+em).update({['perms.'+k]:v})}
 function rmAdmin(em){if(role!=='a1')return;if(confirm(em+'-এর অ্যাডমিন অনুমতি তুলে নেওয়া হবে। নিশ্চিত?'))db.doc('subadmins/'+em).delete()}
 function resetPw(em){if(role!=='a1')return;au.sendPasswordResetEmail(em).then(()=>alert('পাসওয়ার্ড রিসেট মেইল পাঠানো হয়েছে।')).catch(e=>alert('পাঠানো যায়নি: '+(e.code||e.message)))}
+const ICN={table:'📊',fix:'⚽',ko:'🏆',st:'📈',pv:'🥇',pl:'👥',ad:'🔐'};
+function openMenu(){document.body.classList.add('mo')}
+function closeMenu(){document.body.classList.remove('mo')}
+function go(k){tab=k;closeMenu();draw()}
+function toggleTheme(){const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('th',n)}catch(e){}draw()}
+function heroHtml(){
+  const done=Object.keys(R).length,goals=Object.values(R).reduce((a,r)=>a+r.hg+r.ag,0);
+  const day=S?Math.min(S.open??1,Math.max(...S.fx.map(f=>f.d))):0;
+  const ld=S?['A','B'].map(g=>({g,r:table(g)[0]})).filter(o=>o.r):[];
+  return `<small>SEASON ${CF.season||1} · SOLO TOURNAMENT</small><h1>eFootball <em>Dynasty</em></h1><div class="chips2"><span class="chip"><i>PL</i>${P.length}</span><span class="chip"><i>MP</i>${done}</span><span class="chip"><i>GL</i>${goals}</span>${S?`<span class="chip"><i>DAY</i>${day}</span>`:''}</div>${ld.length?`<div class="lead">${ld.map(o=>`<div class="lc">${logo(o.r.p)}<div><b>${esc(o.r.p.club)}</b><span>Group ${o.g} leader · ${o.r.pt} pts</span></div></div>`).join('')}</div>`:`<p style="color:#9aa6d6;margin:14px 0 0;font-size:13px">ড্র এখনো হয়নি</p>`}`;
+}
+function drawer(tabs){
+  const it=k=>{const t=tabs.find(x=>x[0]===k);return t?`<button class="mi${tab===k?' on':''}" onclick="go('${k}')"><i>${ICN[k]}</i>${t[1]}</button>`:''};
+  return `<div class="dh"><span class="logo">Dyn<b>asty</b></span><button class="tg" onclick="toggleTheme()">${document.documentElement.dataset.theme==='dark'?'🌙':'☀️'}</button><button class="ic" style="color:var(--tx)" onclick="closeMenu()">✕</button></div><div class="sl">TOURNAMENT</div>${['table','fix','ko','st'].map(it).join('')}<div class="sl">PLAYERS</div>${['pl','pv'].map(it).join('')}<div class="sl">ACCOUNT</div>${it('ad')}<div class="gu" onclick="go('ad')"><span class="av">${role?'A':'G'}</span><div><b>${role==='a1'?'Admin 1':role==='sub'?'Admin '+(mySlot||''):'Guest User'}</b><br><span class="mu">${role?'Signed in':'Sign in to continue'}</span></div></div>`;
+}
 function draw(){
   if(tab==='ko'&&!CF.showKO&&!admin)tab='table';
   const tabs=[['table','Table'],['fix','Matches'],['ko','Knockout'],['st','Stats'],['pv','Previous Top Players'],['pl','Players'],['ad','Admin']].filter(t=>t[0]!=='ko'||CF.showKO||admin).map(t=>t[0]==='ko'&&!CF.showKO?[t[0],'Knockout 🔒']:t);
-  document.getElementById('nav').innerHTML=tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';draw()">${l}</button>`).join('');
-  document.getElementById('sub').textContent=S?`${P.length} players · 2 groups · Live`:'Draw pending';
+  document.getElementById('tabs').innerHTML=tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+  document.getElementById('nav').innerHTML=drawer(tabs);
+  document.getElementById('hero').innerHTML=heroHtml();
   const v={table:vTable,fix:vFix,ko:vKO,st:vStats,pv:vPrev,pl:vPlayers,ad:vAdmin}[tab]();
   const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName)&&tab==='ad'&&a.id)return;
   document.getElementById('app').innerHTML=v;
@@ -417,10 +474,10 @@ function vStats(){
   let a=stats(),title,row;
   if(sk==='d'){a.sort((x,y)=>x.ga/x.pl-y.ga/y.pl||y.pl-x.pl||x.ga-y.ga);title='সবচেয়ে কম গোল খায় (প্রতি ম্যাচে গড়)';row=t=>[(t.ga/t.pl).toFixed(2),t.pl+' ম্যাচ · '+t.ga+' গোল খেয়েছে']}
   else if(sk==='s'){a.sort((x,y)=>y.gf/y.pl-x.gf/x.pl||y.pl-x.pl||y.gf-x.gf);title='সবচেয়ে বেশি গোল করে (প্রতি ম্যাচে গড়)';row=t=>[(t.gf/t.pl).toFixed(2),t.pl+' ম্যাচ · '+t.gf+' গোল']}
-  else{a=topPlayers();title='সেরা প্লেয়ার (জয় ১, ড্র '+fmt(TP().d)+', নকআউট বোনাস)';row=t=>[fmt(t.pts),t.pl+' ম্যাচ · '+t.w+' জয় · '+t.d+' ড্র · '+t.l+' হার']}
+  else{a=topPlayers();title='সেরা প্লেয়ার (গোল করা + কম গোল খাওয়া + জয়/ড্র, গড়ে)';row=t=>[t.rt.toFixed(1),t.pl+' ম্যাচ · '+t.w+' জয় '+t.d+' ড্র '+t.l+' হার · গড় গোল '+(t.gf/t.pl).toFixed(1)+'-'+(t.ga/t.pl).toFixed(1)]}
   a=a.slice(0,8);
   return `<div class="row">${tabs.map(([k,l])=>`<button class="${sk===k?'on':''}" onclick="sk='${k}';draw()">${l}</button>`).join('')}</div><h2>${title}</h2>`+
-   (a.length?a.map((t,i)=>{const p=pl(t.id),[v,sub]=row(t);return `<div class="fx"><div class="s" style="min-width:26px">${i+1}</div><div class="t">${logo(p)}<span>${esc(p.club)}<br><span class="mu">${esc(p.name)}</span></span></div><div style="text-align:right"><b style="font-size:18px;color:var(--gold)">${v}</b><div class="mu" style="font-size:11px">${sub}</div></div></div>`}).join(''):'<div class="box">এখনো কোনো অ্যাপ্রুভ করা রেজাল্ট নেই।</div>')+'<p class="mu">শুধু অ্যাপ্রুভ হওয়া ম্যাচের হিসাবে। টপ ৮ জন।'+(sk==='p'?'<br>জয় = ১ পয়েন্ট, ড্র = ০ (শুধু গোনা হয়)। কোয়ার্টার ফাইনালে বিজয়ী ১.২৫, পরাজিত ০.২৫; ফাইনালে বিজয়ী ১.৫০, পরাজিত ০.৫০। নকআউটের হার এখানে গোনা হয় না।':'')+'</p>';
+   (a.length?a.map((t,i)=>{const p=pl(t.id),[v,sub]=row(t);return `<div class="fx"><div class="s" style="min-width:26px">${i+1}</div><div class="t">${logo(p)}<span>${esc(p.club)}<br><span class="mu">${esc(p.name)}</span></span></div><div style="text-align:right"><b style="font-size:18px;color:var(--gold)">${v}</b><div class="mu" style="font-size:11px">${sub}</div></div></div>`}).join(''):'<div class="box">এখনো কোনো অ্যাপ্রুভ করা রেজাল্ট নেই।</div>')+'<p class="mu">শুধু অ্যাপ্রুভ হওয়া ম্যাচের হিসাবে। টপ ৮ জন।'+(sk==='p'?'<br>রেটিং (০–১০০) = প্রতি ম্যাচে গোল করা + কম গোল খাওয়া + জয়/ড্র পয়েন্ট, তিনটার গড়ে। জয় ১, ড্র '+fmt(TP().d)+', কোয়ার্টার ফাইনাল বোনাস '+fmt(TP().q)+', ফাইনাল বোনাস '+fmt(TP().f)+'। নকআউটের হার গোনা হয় না।':'')+'</p>';
 }
 const FF='system-ui,"Noto Sans Bengali",sans-serif',imgCache={};
 const iniTxt=p=>{const w=String(p.club||'?').trim().split(/\s+/);return((w[0]||'?')[0]+(w[1]?w[1][0]:'')).toUpperCase()};
@@ -539,7 +596,7 @@ function rankStats(k){
   let a=stats();let title,sub,row;
   if(k==='d'){a.sort((x,y)=>x.ga/x.pl-y.ga/y.pl||y.pl-x.pl||x.ga-y.ga);title='Top Defender';sub='Fewest goals conceded per match';row=t=>[(t.ga/t.pl).toFixed(2),t.pl+' matches · '+t.ga+' conceded']}
   else if(k==='s'){a.sort((x,y)=>y.gf/y.pl-x.gf/x.pl||y.pl-x.pl||y.gf-x.gf);title='Top Scorer';sub='Most goals scored per match';row=t=>[(t.gf/t.pl).toFixed(2),t.pl+' matches · '+t.gf+' goals']}
-  else{a=topPlayers();title='Top Player';sub='Win 1 · Draw '+fmt(TP().d)+' · Knockout bonus';row=t=>[fmt(t.pts),t.pl+' P · '+t.w+'W '+t.d+'D '+t.l+'L']}
+  else{a=topPlayers();title='Top Player';sub='Rating: attack + defence + wins/draws (per-match average)';row=t=>[t.rt.toFixed(1),t.pl+' P · '+t.w+'W '+t.d+'D '+t.l+'L · avg '+(t.gf/t.pl).toFixed(1)+'-'+(t.ga/t.pl).toFixed(1)]}
   return{title,sub,list:a.slice(0,8).map(t=>{const[v,s]=row(t);return{t,v,s}})};
 }
 async function shotStat(k){
@@ -606,6 +663,7 @@ async function shotBracket(){
 }
 const fmt=v=>String(+v.toFixed(2));
 const TP=()=>({d:CF.tpDraw??.5,q:CF.tpQf??.25,s:CF.tpSf??0,f:CF.tpFin??.5});
+const TW=()=>({a:CF.wAtk??1,d:CF.wDef??1,r:CF.wRes??1});
 function topPlayers(){
   const c=TP(),T={},g=id=>T[id]||(T[id]={id,pl:0,w:0,d:0,l:0,pts:0,gf:0,ga:0});
   S.fx.forEach(f=>{
@@ -618,7 +676,14 @@ function topPlayers(){
     const lo=w===t.a?t.b:t.a,bn=t.id[0]==='Q'?c.q:t.id[0]==='F'?c.f:c.s,W=g(w),Lz=g(lo);
     W.pl++;Lz.pl++;W.w++;W.pts+=1+bn;Lz.pts+=bn;
   });
-  return Object.values(T).filter(t=>pl(t.id)).sort((x,y)=>y.pts-x.pts||y.w-x.w||y.d-x.d||(y.gf-y.ga)-(x.gf-x.ga)||y.gf-x.gf);
+  const a=Object.values(T).filter(t=>pl(t.id)&&t.pl>0),W=TW();
+  const mm=f=>{const v=a.map(f);return[Math.min(...v),Math.max(...v)]},nz=(v,lo,hi)=>hi>lo?(v-lo)/(hi-lo):.5;
+  const [al,ah]=mm(t=>t.gf/t.pl),[dl,dh]=mm(t=>t.ga/t.pl),[rl,rh]=mm(t=>t.pts/t.pl);
+  a.forEach(t=>{
+    t.atk=nz(t.gf/t.pl,al,ah)*100;t.def=(1-nz(t.ga/t.pl,dl,dh))*100;t.res=nz(t.pts/t.pl,rl,rh)*100;
+    t.rt=(W.a*t.atk+W.d*t.def+W.r*t.res)/((W.a+W.d+W.r)||1);
+  });
+  return a.sort((x,y)=>y.rt-x.rt||y.pts-x.pts||(y.gf-y.ga)-(x.gf-x.ga));
 }
 let SEAS={};
 db.collection('seasons').onSnapshot(sn=>{SEAS={};sn.forEach(d=>SEAS[d.id]=d.data());draw()},()=>{});
@@ -637,14 +702,14 @@ function vPrev(){
 }
 function seasonBox(){
   const cur=CF.season||1,ok=!!seasonRec(),tc=TP();
-  const tpBox=`<div class="box"><b>Top Player পয়েন্ট</b><p class="mu">গ্রুপে জয় ১ পয়েন্ট। বাকিগুলো এখান থেকে বদলানো যায়।</p><div class="row"><label class="mu">ড্র<input id="tpd" type="number" step="0.05" style="width:100%" value="${tc.d}"></label><label class="mu">Quarter বোনাস<input id="tpq" type="number" step="0.05" style="width:100%" value="${tc.q}"></label></div><div class="row"><label class="mu">Semi বোনাস<input id="tps" type="number" step="0.05" style="width:100%" value="${tc.s}"></label><label class="mu">Final বোনাস<input id="tpf" type="number" step="0.05" style="width:100%" value="${tc.f}"></label></div><button class="pri" onclick="saveTP()">সেভ</button></div>`;
+  const tpBox=`<div class="box"><b>Top Player পয়েন্ট</b><p class="mu">গ্রুপে জয় ১ পয়েন্ট। বাকিগুলো এখান থেকে বদলানো যায়।</p><div class="row"><label class="mu">ড্র<input id="tpd" type="number" step="0.05" style="width:100%" value="${tc.d}"></label><label class="mu">Quarter বোনাস<input id="tpq" type="number" step="0.05" style="width:100%" value="${tc.q}"></label></div><div class="row"><label class="mu">Semi বোনাস<input id="tps" type="number" step="0.05" style="width:100%" value="${tc.s}"></label><label class="mu">Final বোনাস<input id="tpf" type="number" step="0.05" style="width:100%" value="${tc.f}"></label></div><p class="mu">রেটিংয়ে কোনটার ওজন কত (সবগুলো ১ মানে সমান)</p><div class="row"><label class="mu">গোল করা<input id="wa" type="number" step="0.1" style="width:100%" value="${TW().a}"></label><label class="mu">ডিফেন্স<input id="wd" type="number" step="0.1" style="width:100%" value="${TW().d}"></label><label class="mu">জয়/ড্র<input id="wr" type="number" step="0.1" style="width:100%" value="${TW().r}"></label></div><button class="pri" onclick="saveTP()">সেভ</button></div>`;
   return tpBox+`<div class="box"><b>সিজন ${cur} (চলছে)</b><p class="mu">ফাইনাল শেষ হলে বিজয়ী ও রানার্স আপ "Previous Top Players" ট্যাবে দেখায়। "নতুন টুর্নামেন্ট" চাপলে নিজে থেকে সেভ হয়ে সিজন নম্বর বাড়বে।</p>${ok?`<button class="pri" onclick="saveSeason()">💾 এখনই Season ${cur} সেভ করুন</button>`:'<p class="mu">ফাইনাল এখনো শেষ হয়নি।</p>'}</div>`;
 }
 function saveTP(){
   if(role!=='a1')return alert('এই কাজের অনুমতি নেই');
-  const g=id=>parseFloat(document.getElementById(id).value),v=[g('tpd'),g('tpq'),g('tps'),g('tpf')];
-  if(v.some(n=>isNaN(n)||n<0||n>5))return alert('সঠিক সংখ্যা দিন');
-  db.doc('meta/cfg').set({tpDraw:v[0],tpQf:v[1],tpSf:v[2],tpFin:v[3]},{merge:true}).then(()=>alert('সেভ হয়েছে'));
+  const g=id=>parseFloat(document.getElementById(id).value),v=[g('tpd'),g('tpq'),g('tps'),g('tpf')],w=[g('wa'),g('wd'),g('wr')];
+  if(v.some(n=>isNaN(n)||n<0||n>5)||w.some(n=>isNaN(n)||n<0||n>10)||w.every(n=>n===0))return alert('সঠিক সংখ্যা দিন');
+  db.doc('meta/cfg').set({tpDraw:v[0],tpQf:v[1],tpSf:v[2],tpFin:v[3],wAtk:w[0],wDef:w[1],wRes:w[2]},{merge:true}).then(()=>alert('সেভ হয়েছে'));
 }
 async function saveSeason(){
   if(role!=='a1')return alert('এই কাজের অনুমতি নেই');
